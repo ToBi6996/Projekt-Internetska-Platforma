@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Core Gym | Zagreb</title>
+    <style>
+        /* --- OSNOVNE POSTAVKE I VARIJABLE --- */
+        :root {
+            --primary: #ccff00; /* Neon zelena */
+            --dark: #111111;
+            --dark-gray: #1f1f1f;
+            --light: #f4f4f4;
+            --text-gray: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- NAVIGACIJA & DROPDOWN --- */
+        header {
+            background-color: rgba(17, 17, 17, 0.95);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li { position: relative; }
+
+        nav a {
+            font-weight: 500;
+            padding: 10px 15px;
+            display: block;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+        /* Dropdown Menu */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--dark-gray);
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            top: 100%;
+            left: 0;
+            border-top: 2px solid var(--primary);
+        }
+
+        .dropdown:hover .dropdown-content { display: block; }
+
+        .dropdown-content li a {
+            padding: 12px 16px;
+            color: var(--light);
+            border-bottom: 1px solid #333;
+        }
+
+        .dropdown-content li a:hover { background-color: #333; }
+
+        /* --- HERO SEKCIJA --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero span { color: var(--primary); }
+
+        .btn {
+            padding: 15px 40px;
+            background-color: var(--primary);
+            color: var(--dark);
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* --- O NAMA (4 ODLOMKA) --- */
+        .section {
+            padding: 80px 10%;
+        }
+
+        .about {
+            background-color: var(--dark);
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--primary);
+        }
+
+        .text-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .text-container p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        /* --- GALERIJA (3 SLIKE) --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 0 5%;
+            margin-bottom: 80px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            filter: grayscale(80%);
+            transition: 0.4s;
+        }
+
+        .gallery img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+        }
+
+        /* --- CJENIK (FANCY TABLES) --- */
+        .pricing-section {
+            background-color: var(--dark-gray);
+            text-align: center;
+        }
+
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .price-card {
+            background-color: var(--dark);
+            padding: 40px;
+            width: 300px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
+        }
+
+        .price-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .price { font-size: 2.5rem; color: var(--primary); font-weight: bold; margin-bottom: 20px; }
+        .price span { font-size: 1rem; color: var(--text-gray); }
+        
+        .features li {
+            margin-bottom: 10px;
+            color: var(--text-gray);
+            border-bottom: 1px solid #222;
+            padding-bottom: 5px;
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 5px 15px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            border-radius: 20px;
+        }
+
+        /* --- CONTACT & FOOTER --- */
+        .footer {
+            background-color: #000;
+            padding: 60px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-top: 1px solid #333;
+        }
+
+        .footer h4 { color: var(--primary); margin-bottom: 20px; font-size: 1.2rem; }
+        .footer p { color: var(--text-gray); margin-bottom: 10px; }
+        
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            background-color: #000;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html" style="color:var(--primary);">Iron Core</a></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Početna</a></li>
+                <li class="dropdown">
+                    <a href="programi.html">Programi &#9662;</a>
+                    <ul class="dropdown-content">
+                        <li><a href="programi.html#crossfit">CrossFit</a></li>
+                        <li><a href="programi.html#powerlifting">Powerlifting</a></li>
+                        <li><a href="programi.html#kardio">Kardio</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Članovi &#9662;</a>
+                    <ul class="dropdown-content">
+                        <li><a href="raspored.html">Raspored Grupa</a></li>
+                        <li><a href="rezervacije.html">Rezervacije</a></li>
+                        <li><a href="pravilnik.html">Pravilnik</a></li>
+                    </ul>
+                </li>
+                <li><a href="#cjenik">Cjenik</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Gradi Snagu.<br><span>Gradi Karakter.</span></h1>
+        <p style="font-size: 1.2rem; margin-bottom: 30px; color: #ddd;">Najmodernija teretana u centru Zagreba.</p>
+        <button class="btn" onclick="window.location.href='rezervacije.html'">Započni Danas</button>
+    </section>
+
+    <section class="section about">
+        <h2>O Nama</h2>
+        <div class="text-container">
+            <p>
+                <strong>Iron Core Gym</strong> nije samo mjesto gdje dolazite vježbati; to je zajednica posvećena vašem napretku. Smješteni u srcu poslovne zone Zagreba, pružamo utočište svima koji žele pobjeći od svakodnevnog stresa i učiniti nešto dobro za svoje tijelo. Naša vizija je jednostavna: stvoriti prostor gdje se početnici osjećaju dobrodošlo, a profesionalni sportaši izazvano.
+            </p>
+            <p>
+                Ponosimo se vrhunskom opremom najnovije generacije. Od olimpijskih platformi za dizanje utega, preko najmodernijih kardio sprava s integriranim TV ekranima, pa sve do funkcionalne zone s umjetnom travom. Svaki kutak naše teretane od 800 kvadratnih metara pažljivo je dizajniran kako bi osigurao maksimalnu učinkovitost vašeg treninga uz najviše higijenske standarde.
+            </p>
+            <p>
+                No, zidovi i utezi ne čine teretanu – čine je ljudi. Naš tim sastoji se od certificiranih kineziologa i iskusnih trenera koji su tu da vas vode, ispravljaju i motiviraju. Bilo da se oporavljate od ozljede, želite smršaviti ili se spremate za natjecanje, naši stručnjaci kreirat će personalizirani plan prilagođen isključivo vašim ciljevima i mogućnostima.
+            </p>
+            <p>
+                Vjerujemo u transparentnost i fleksibilnost. Zato kod nas nema skrivenih troškova ni kompliciranih ugovora. Nudimo razne pogodnosti, uključujući besplatan parking za članove, proteinski bar za oporavak nakon treninga i moderne svlačionice s tuševima i saunom. Dođite i uvjerite se zašto je Iron Core Gym prvi izbor Zagrepčana koji cijene kvalitetu.
+            </p>
+        </div>
+    </section>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop" alt="Utezi">
+        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1470&auto=format&fit=crop" alt="Vježbanje">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1375&auto=format&fit=crop" alt="Teretana interijer">
+    </div>
+
+    <section id="cjenik" class="section pricing-section">
+        <h2>Članarine</h2>
+        <div class="pricing-container">
+            <div class="price-card">
+                <h3>Start</h3>
+                <div class="price">35€ <span>/mj</span></div>
+                <ul class="features">
+                    <li>Neograničen pristup teretani</li>
+                    <li>Korištenje svlačionice</li>
+                    <li>Besplatan WiFi</li>
+                    <li>07:00 - 16:00h pristup</li>
+                </ul>
+                <button class="btn" style="margin-top: 20px; font-size: 0.9rem;" onclick="window.location.href='rezervacije.html'">Odaberi</button>
+            </div>
+
+            <div class="price-card">
+                <div class="popular-tag">NAJPOPULARNIJE</div>
+                <h3>Pro</h3>
+                <div class="price">49€ <span>/mj</span></div>
+                <ul class="features">
+                    <li>Sve iz Start paketa</li>
+                    <li>00:00 - 24:00h pristup</li>
+                    <li>1x Osobni trening mjesečno</li>
+                    <li>Besplatan parking (2h)</li>
+                    <li>Korištenje saune</li>
+                </ul>
+                <button class="btn" style="margin-top: 20px; font-size: 0.9rem;" onclick="window.location.href='rezervacije.html'">Odaberi</button>
+            </div>
+
+            <div class="price-card">
+                <h3>Elite</h3>
+                <div class="price">79€ <span>/mj</span></div>
+                <ul class="features">
+                    <li>All Inclusive pristup</li>
+                    <li>Grupni treninzi uključeni</li>
+                    <li>Plan prehrane</li>
+                    <li>Ručnik i voda na svakom treningu</li>
+                </ul>
+                <button class="btn" style="margin-top: 20px; font-size: 0.9rem;" onclick="window.location.href='rezervacije.html'">Odaberi</button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontakt" class="footer">
+        <div>
+            <h4>Kontaktirajte Nas</h4>
+            <p>📍 Ulica grada Vukovara 269D, 10000 Zagreb</p>
+            <p>📞 +385 1 615 9999</p>
+            <p>✉️ info@ironcore-zagreb.hr</p>
+            <p>📮 P.P. 102, 10000 Zagreb</p>
+        </div>
+        <div>
+            <h4>Radno Vrijeme</h4>
+            <p>Pon - Pet: 06:00 - 23:00</p>
+            <p>Subota: 08:00 - 22:00</p>
+            <p>Nedjelja: 10:00 - 20:00</p>
+        </div>
+        <div>
+            <h4>Brzi Linkovi</h4>
+            <p><a href="pravilnik.html">Pravila ponašanja</a></p>
+            <p><a href="#">Postani trener</a></p>
+            <p><a href="#">Kolačići i privatnost</a></p>
+        </div>
+    </footer>
+    <div class="copyright">
+        &copy; 2024 Iron Core Gym Zagreb. Sva prava pridržana.
+    </div>
+
+</body>
+</html>

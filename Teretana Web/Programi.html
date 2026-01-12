@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Programi | Iron Core Gym</title>
+    <style>
+        /* Uključujemo isti stil */
+        :root { --primary: #ccff00; --dark: #111; --dark-gray: #1f1f1f; --light: #f4f4f4; }
+        body { background-color: var(--dark); color: var(--light); font-family: sans-serif; margin: 0; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Jednostavni header za podstranice */
+        header { background: #000; padding: 20px; border-bottom: 2px solid var(--primary); text-align: center; }
+        .back-link { color: var(--primary); font-weight: bold; }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        
+        .program-card {
+            background: var(--dark-gray);
+            border-left: 5px solid var(--primary);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        h2 { color: var(--primary); text-transform: uppercase; }
+        p { color: #aaa; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="back-link">← Povratak na naslovnu</a>
+        <h1>Naši Programi</h1>
+    </header>
+
+    <div class="container">
+        <div id="crossfit" class="program-card">
+            <h2>CrossFit Core</h2>
+            <p>Ovo nije običan trening. Naš CrossFit program kombinira elemente gimnastike, dizanja utega i metaboličkog treninga visokog intenziteta. Svaki dan je "WOD" (Workout of the Day) drugačiji, što znači da vaše tijelo nikada neće stagnirati. Grupe su vođene, što osigurava pravilnu formu.</p>
+        </div>
+
+        <div id="powerlifting" class="program-card">
+            <h2>Powerlifting Zona</h2>
+            <p>Fokus na "veliku trojku": čučanj, bench press i mrtvo dizanje. Ovaj program namijenjen je onima koji žele izgraditi sirovu snagu. Imamo 4 natjecateljske klupe i kalibrirane utege. Program uključuje periodizaciju treninga za maksimiziranje vašeg 1RM-a.</p>
+        </div>
+
+        <div id="kardio" class="program-card">
+            <h2>Kardio & Endurance</h2>
+            <p>Za one koji žele poboljšati kondiciju srca i pluća. Na raspolaganju su trake za trčanje, veslački ergometri (Concept2) i Assault bicikli. Ovaj program je idealan za topljenje masnog tkiva i povećanje izdržljivosti.</p>
+        </div>
+    </div>
+</body>
+</html>
